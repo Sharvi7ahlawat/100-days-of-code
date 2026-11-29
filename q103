@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main()
+{
+    int arr[100], n;
+    int i, totalSum = 0, leftSum = 0;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+        totalSum += arr[i];
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        int rightSum = totalSum - leftSum - arr[i];
+
+        if(leftSum == rightSum)
+        {
+            printf("Pivot Index: %d\n", i);
+            return 0;
+        }
+
+        leftSum += arr[i];
+    }
+
+    printf("Pivot Index: -1\n");
+
+    return 0;
+}
