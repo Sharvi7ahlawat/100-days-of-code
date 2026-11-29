@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    int num, count = 0;
+    int sum = 0;
+    float average;
+
+    // Open file in read mode
+    fp = fopen("numbers.txt", "r");
+
+    if(fp == NULL)
+    {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    // Read integers from file
+    while(fscanf(fp, "%d", &num) == 1)
+    {
+        sum += num;
+        count++;
+    }
+
+    // Check if file contains integers
+    if(count == 0)
+    {
+        printf("No integers found in file!\n");
+    }
+    else
+    {
+        average = (float)sum / count;
+
+        printf("Sum = %d\n", sum);
+        printf("Average = %.2f\n", average);
+    }
+
+    // Close file
+    fclose(fp);
+
+    return 0;
+}
