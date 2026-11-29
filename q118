@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int main()
+{
+    int arr[100], n;
+    int i, sum = 0, expectedSum, missing;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+        sum += arr[i];
+    }
+
+    // Calculate expected sum from 0 to n
+    expectedSum = n * (n + 1) / 2;
+
+    // Find missing number
+    missing = expectedSum - sum;
+
+    printf("Missing Number: %d\n", missing);
+
+    return 0;
+}
