@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main()
+{
+    int arr[100], freq[100] = {0};
+    int n, i, repeated = -1;
+
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    // Find repeated element in one iteration
+    for(i = 0; i < n; i++)
+    {
+        if(freq[arr[i]] == 1)
+        {
+            repeated = arr[i];
+            break;
+        }
+
+        freq[arr[i]]++;
+    }
+
+    printf("Repeated Element: %d\n", repeated);
+
+    return 0;
+}
