@@ -9,27 +9,27 @@ enum TrafficLight
 
 int main()
 {
-    enum TrafficLight light;
+    int choice;
 
     printf("Enter traffic light value (0-RED, 1-YELLOW, 2-GREEN): ");
-    scanf("%d", (int *)&light);
+    scanf("%d", &choice);
 
-    switch(light)
+    switch(choice)
     {
-        case RED:
-            printf("Stop\n");
+        case 0:
+            printf("Stop");
             break;
 
-        case YELLOW:
-            printf("Wait\n");
+        case 1:
+            printf("Wait");
             break;
 
-        case GREEN:
-            printf("Go\n");
+        case 2:
+            printf("Go");
             break;
 
         default:
-            printf("Invalid Traffic Light\n");
+            printf("Invalid Traffic Light");
     }
 
     return 0;
